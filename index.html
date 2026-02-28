@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اقتباسات درارية | Darija Quotes Morocco</title>
+    <meta name="description" content="أفضل الاقتباسات باللهجة المغربية.شارك مع أصدقائك على واتساب!">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background: #0f0f0f; color: #fff; min-height: 100vh; }
+        
+        /* Moroccan Flag Gradient */
+        .morocco-bg {
+            background: linear-gradient(135deg, #c1272d 0%, #007a3d 50%, #c1272d 100%);
+        }
+        
+        /* Quote Card */
+        .quote-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 120px;
+            color: rgba(193, 39, 45, 0.1);
+            font-family: serif;
+        }
+        
+        /* Share Button - WhatsApp Color */
+        .wa-btn {
+            background: #25D366;
+            transition: all 0.3s;
+        }
+        .wa-btn:hover { background: #20BD5A; transform: scale(1.05); }
+        
+        /* Category Pills */
+        .cat-pill {
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .cat-pill:hover, .cat-pill.active {
+            background: linear-gradient(135deg, #c1272d, #007a3d);
+            border-color: transparent;
+        }
+        
+        /* Copy Animation */
+        .copied {
+            animation: copyPop 0.5s ease;
+        }
+        @keyframes copyPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-black/90 backdrop-blur-xl border-b border-red-500/30">
+        <div class="max-w-2xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="morocco-bg w-12 h-8 rounded flex items-center justify-center text-xl">🇲🇦</div>
+                    <div>
+                        <h1 class="text-lg font-bold">اقتباسات درارية</h1>
+                        <p class="text-xs text-gray-400">Darija Quotes MA</p>
+                    </div>
+                </div>
+                <button onclick="shareWA()" class="wa-btn px-4 py-2 rounded-full text-sm font-bold text-black">
+                    📤 Share
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Stats Bar -->
+    <div class="bg-gradient-to-r from-red-900/30 to-green-900/30 py-4">
+        <div class="max-w-2xl mx-auto px-4 flex justify-around text-center">
+            <div>
+                <div class="text-xl font-bold text-red-400">500+</div>
+                <div class="text-xs text-gray-500">اقتباسات</div>
+            </div>
+            <div>
+                <div class="text-xl font-bold text-green-400">25K</div>
+                <div class="text-xs text-gray-500">مشاركة</div>
+            </div>
+            <div>
+                <div class="text-xl font-bold">🇲🇦</div>
+                <div class="text-xs text-gray-500">المغرب</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Categories -->
+    <div class="max-w-2xl mx-auto px-4 py-4 overflow-x-auto flex gap-2">
+        <button class="cat-pill active" onclick="filter('all')">الكل</button>
+        <button class="cat-pill" onclick="filter('love')">💕 حب</button>
+        <button class="cat-pill" onclick="filter('life')">🌟 حياة</button>
+        <button class="cat-pill" onclick="filter('funny')">😂 ضحك</button>
+        <button class="cat-pill" onclick="filter('wisdom')">🧠 حكمة</button>
+        <button class="cat-pill" onclick="filter('motivation')">💪 تحفيز</button>
+    </div>
+    
+    <!-- Quotes Feed -->
+    <main class="max-w-2xl mx-auto px-4 py-4 space-y-4" id="quotes">
+        
+        <!-- Quote 1 -->
+        <article class="quote-card" data-cat="wisdom">
+            <p class="text-xl leading-relaxed mb-4">"اللي كايخصك غادي ييجي، واللي ماشي كايخصك ماكيدير."</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500">#حكمة</span>
+                <button onclick="copy(this)" class="text-gray-400 hover:text-white">📋 نسخ</button>
+            </div>
+        </article>
+        
+        <!-- Quote 2 -->
+        <article class="quote-card" data-cat="love">
+            <p class="text-xl leading-relaxed mb-4">"حب الناس كيتعرّف فـ لأزمة، وقتلي تكون مزيان كيت(exprimes) وحدك."</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500">#حب</span>
+                <button onclick="copy(this)" class="text-gray-400 hover:text-white">📋 نسخ</button>
+            </div>
+        </article>
+        
+        <!-- Quote 3 -->
+        <article class="quote-card" data-cat="funny">
+            <p class="text-xl leading-relaxed mb-4">"هادشي ليقال عليه 'بلا كازو' هو في الحقيقة راسك!" 😂</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500">#ضحك</span>
+                <button onclick="copy(this)" class="text-gray-400 hover:text-white">📋 نسخ</button>
+            </div>
+        </article>
+        
+        <!-- Quote 4 -->
+        <article class="quote-card" data-cat="motivation">
+            <p class="text-xl leading-relaxed mb-4">"كايمشي الدهر و انت تابع، ماشي تبكي على شي حاجة راه غادي تجي."</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500">#تحفيز</span>
+                <button onclick="copy(this)" class="text-gray-400 hover:text-white">📋 نسخ</button>
+            </div>
+        </article>
+        
+        <!-- Quote 5 -->
+        <article class="quote-card" data-cat="life">
+            <p class="text-xl leading-relaxed mb-4">"الحياة مش قصيرة، كنعاونو ناقصين الوقت!"</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500">#حياة</span>
+                <button onclick="copy(this)" class="text-gray-400 hover:text-white">📋 نسخ</button>
+            </div>
+        </article>
+        
+        <!-- Quote 6 -->
+        <article class="quote-card" data-cat="funny">
+            <p class="text-xl leading-relaxed mb-4">"اللي تقال عليه '3andna chi haja' فالهاتف، هذاك غير ماكلة الباكورات!" 🍊</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500">#ضحك</span>
+                <button onclick="copy(this)" class="text-gray-400 hover:text-white">📋 نسخ</button>
+            </div>
+        </article>
+        
+    </main>
+    
+    <!-- Load More -->
+    <div class="max-w-2xl mx-auto px-4 py-6">
+        <button class="w-full py-4 bg-gradient-to-r from-red-600 to-green-600 rounded-xl font-bold">
+            حمل المزيد 🔄
+        </button>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        <p>🇲🇦 اقتباسات درارية - Morocco</p>
+        <p class="mt-2">شارك مع صحابك! 📤</p>
+    </footer>
+    
+    <script>
+        // Copy Function
+        function copy(btn) {
+            const text = btn.closest('.quote-card').querySelector('p').textContent;
+            navigator.clipboard.writeText(text);
+            btn.textContent = '✅ تم!';
+            setTimeout(() => btn.textContent = '📋 نسخ', 2000);
+        }
+        
+        // Share to WhatsApp
+        function shareWA() {
+            const quotes = document.querySelectorAll('.quote-card p');
+            const random = quotes[Math.floor(Math.random() * quotes.length)];
+            const text = encodeURIComponent(random.textContent + '\n\n🇲🇦Darija Quotes');
+            window.open('https://wa.me/?text=' + text, '_blank');
+        }
+        
+        // Filter
+        function filter(cat) {
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.quote-card').forEach(card => {
+                if (cat === 'all' || card.dataset.cat === cat) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
